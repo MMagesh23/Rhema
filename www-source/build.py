@@ -69,7 +69,7 @@ for name, (title, key, desc) in PAGES.items():
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{title}">\n<meta name="twitter:description" content="{desc}">\n'
             f'<meta name="theme-color" content="#0f172a">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
             f'<link rel="icon" type="image/svg+xml" href="favicon.svg">\n{FONTS}\n<style>\n{css}\n</style>\n')
-    tail = f"\n{LUCIDE}\n<script>\n{js}\n</script>\n{ld}\n" + (f'<script type="application/ld+json'>{product_ld}</script>\n' if product_ld else "") + (f'<script type="application/ld+json'>{faq_ld}</script>\n' if faq_ld else "")
+    tail = f"\n{LUCIDE}\n<script>\n{js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
     if name == "index":  # the artifact host wraps this file in its own document skeleton
         out = head + body + tail
     else:
