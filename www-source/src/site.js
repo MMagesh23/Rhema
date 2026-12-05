@@ -54,6 +54,19 @@
   var form = $('#enquiry');
   if (form) {
     var TO = form.getAttribute('data-to');
+    var serviceSelect = $('#service');
+    try {
+      var requestedInterest = new URLSearchParams(window.location.search).get('interest');
+      if (requestedInterest && serviceSelect) {
+        Array.prototype.some.call(serviceSelect.options, function (option) {
+          if (option.textContent.trim() === requestedInterest || option.value === requestedInterest) {
+            serviceSelect.value = option.value;
+            return true;
+          }
+          return false;
+        });
+      }
+    } catch (e) {}
     var draft = $('#draft'), pre = $('#draftText'), openA = $('#openMail'), copyB = $('#copyDraft'), status = $('#copyStatus');
     var need = function (id, msg) {
       var f = $('#' + id), er = $('#' + id + '-err'), bad = false;
@@ -68,7 +81,7 @@
       if (ok.indexOf(false) !== -1) { var first = $('[aria-invalid="true"]', form); if (first) first.focus(); return; }
       var v = function (id) { return $('#' + id).value.trim(); };
       var subject = 'Project enquiry' + (v('service') ? ': ' + v('service') : '') + (v('company') ? ' (' + v('company') + ')' : '');
-      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + (v('company') ? '\nCompany: ' + v('company') : '') + (v('country') ? '\nCountry: ' + v('country') : '') + (v('service') ? '\nInterested in: ' + v('service') : '') + '\n\n' + v('message');
+      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + (v('phone') ? '\nPhone / WhatsApp: ' + v('phone') : '') + (v('company') ? '\nCompany: ' + v('company') : '') + (v('country') ? '\nCountry: ' + v('country') : '') + (v('service') ? '\nInterested in: ' + v('service') : '') + '\n\n' + v('message');
       pre.textContent = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + body;
       openA.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       draft.hidden = false; status.textContent = '';
