@@ -8,11 +8,11 @@ js = open(f"{ROOT}/src/site.js").read()
 os.makedirs(f"{ROOT}/dist", exist_ok=True)
 
 PAGES = {
-    "index": ("Rhema Solutions", "home", "Rhema Solutions builds custom software, business process automation, SaaS products and AI-enabled solutions for businesses worldwide."),
-    "services": ("Services | Rhema Solutions", "services", "Custom software development, business process automation, SaaS product development and AI-enabled solutions from Rhema Solutions."),
-    "products": ("Products | Rhema Solutions", "products", "Rhema Intelligence, Rhema VBS, Rhema BMS and Rhema Gym ERP: software products built and supported by Rhema Solutions."),
+    "index": ("Custom Software, Automation & AI | Rhema Solutions", "home", "Rhema Solutions builds custom web software, business automation and AI solutions for businesses in India and worldwide. Explore gym, church and VBS management software."),
+    "services": ("Custom Software Development & Automation Services | Rhema Solutions", "services", "Explore custom web application development, business workflow automation, SaaS engineering and AI integration services from Rhema Solutions."),
+    "products": ("Business Management Software | Gym ERP, Church & VBS | Rhema Solutions", "products", "Explore Rhema Gym ERP, CBMS church management, RHEMA VBS and Rhema Intelligence: software products built by Rhema Solutions."),
     "about": ("About | Rhema Solutions", "about", "Rhema Solutions builds practical software products and digital solutions for businesses and organisations around the world."),
-    "contact": ("Contact | Rhema Solutions", "contact", "Contact Rhema Solutions by phone or email to discuss custom software, automation, SaaS or AI projects."),
+    "contact": ("Contact Rhema Solutions | Software & Automation Projects", "contact", "Contact Rhema Solutions to request a product demo or discuss custom software, business automation and AI projects in India or worldwide."),
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
