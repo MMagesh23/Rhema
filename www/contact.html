@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Contact | Rhema Solutions</title>
+<title>Contact Rhema Solutions | Software &amp; Automation Projects</title>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://www.rhema.co.in/contact.html">
 <meta property="og:url" content="https://www.rhema.co.in/contact.html">
@@ -10,10 +10,10 @@
 <meta name="twitter:title" content="Contact | Rhema Solutions">
 
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Contact Rhema Solutions by phone or email to discuss custom software, automation, SaaS or AI projects.">
+<meta name="description" content="Contact Rhema Solutions to request a product demo or discuss custom software, business automation and AI projects in India or worldwide.">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:title" content="Contact | Rhema Solutions">
-<meta property="og:description" content="Contact Rhema Solutions by phone or email to discuss custom software, automation, SaaS or AI projects.">
+<meta property="og:description" content="Contact Rhema Solutions to request a product demo or discuss custom software, business automation and AI projects in India or worldwide.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap">
 <style>
@@ -323,14 +323,15 @@ a.row:hover .go { transform: translateX(4px); color: var(--blue-ink); }
           <div class="fld"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="email-err" aria-live="polite"></div></div>
         </div>
         <div class="f2">
-          <div class="fld"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+          <div class="fld"><label for="company">Company / Organisation</label><input id="company" name="company" autocomplete="organization"></div>
           <div class="fld"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name"></div>
         </div>
+        <div class="fld"><label for="phone">Phone / WhatsApp (optional)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Include country code"></div>
         <div class="fld"><label for="service">What do you need?</label>
-          <select id="service" name="service"><option value="">Choose a service</option><option>Custom software development</option><option>Business process automation</option><option>SaaS product development</option><option>AI-enabled solutions</option><option>Rhema product support</option><option>Something else</option></select></div>
+          <select id="service" name="service"><option value="">Choose a product or service</option><option>Rhema Gym ERP</option><option>CBMS (Rhema BMS)</option><option>Rhema VBS</option><option>Rhema Intelligence</option><option>Custom software development</option><option>Business process automation</option><option>SaaS product development</option><option>AI-enabled solutions</option><option>Rhema product support</option><option>Something else</option></select></div>
         <div class="fld"><label for="message">Tell us about your project</label><textarea id="message" name="message" required></textarea><div class="err" id="message-err" aria-live="polite"></div></div>
         <div class="cta-row"><button class="btn" type="submit">Prepare my message</button></div>
-        <p class="muted" style="font-size:15px">This prepares an email to sales@rhema.co.in with your details filled in. You send it from your own email app.</p>
+        <p class="muted" style="font-size:15px">Your details are prepared in an email to sales@rhema.co.in. Review the message and send it from your own email app.</p>
       </form>
       <div class="draft" id="draft" hidden style="margin-top:24px" role="region" aria-label="Your message">
         <h3>Your message is ready</h3>
@@ -449,6 +450,19 @@ a.row:hover .go { transform: translateX(4px); color: var(--blue-ink); }
   var form = $('#enquiry');
   if (form) {
     var TO = form.getAttribute('data-to');
+    var serviceSelect = $('#service');
+    try {
+      var requestedInterest = new URLSearchParams(window.location.search).get('interest');
+      if (requestedInterest && serviceSelect) {
+        Array.prototype.some.call(serviceSelect.options, function (option) {
+          if (option.textContent.trim() === requestedInterest || option.value === requestedInterest) {
+            serviceSelect.value = option.value;
+            return true;
+          }
+          return false;
+        });
+      }
+    } catch (e) {}
     var draft = $('#draft'), pre = $('#draftText'), openA = $('#openMail'), copyB = $('#copyDraft'), status = $('#copyStatus');
     var need = function (id, msg) {
       var f = $('#' + id), er = $('#' + id + '-err'), bad = false;
@@ -463,7 +477,7 @@ a.row:hover .go { transform: translateX(4px); color: var(--blue-ink); }
       if (ok.indexOf(false) !== -1) { var first = $('[aria-invalid="true"]', form); if (first) first.focus(); return; }
       var v = function (id) { return $('#' + id).value.trim(); };
       var subject = 'Project enquiry' + (v('service') ? ': ' + v('service') : '') + (v('company') ? ' (' + v('company') + ')' : '');
-      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + (v('company') ? '\nCompany: ' + v('company') : '') + (v('country') ? '\nCountry: ' + v('country') : '') + (v('service') ? '\nInterested in: ' + v('service') : '') + '\n\n' + v('message');
+      var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + (v('phone') ? '\nPhone / WhatsApp: ' + v('phone') : '') + (v('company') ? '\nCompany: ' + v('company') : '') + (v('country') ? '\nCountry: ' + v('country') : '') + (v('service') ? '\nInterested in: ' + v('service') : '') + '\n\n' + v('message');
       pre.textContent = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + body;
       openA.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       draft.hidden = false; status.textContent = '';
