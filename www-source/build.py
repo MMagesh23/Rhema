@@ -8,9 +8,9 @@ js = open(f"{ROOT}/src/site.js").read()
 os.makedirs(f"{ROOT}/dist", exist_ok=True)
 
 PAGES = {
-    "index": ("Custom Software, Automation & AI | Rhema Solutions", "home", "Rhema Solutions builds custom web software, business automation and AI solutions for businesses in India and worldwide. Explore gym, church and VBS management software."),
-    "services": ("Custom Software Development & Automation Services | Rhema Solutions", "services", "Explore custom web application development, business workflow automation, SaaS engineering and AI integration services from Rhema Solutions."),
-    "products": ("Business Management Software | Gym ERP, Church & VBS | Rhema Solutions", "products", "Explore Rhema Gym ERP, CBMS church management, RHEMA VBS and Rhema Intelligence: software products built by Rhema Solutions."),
+    "index": ("Custom Software, Automation and AI | Rhema Solutions", "home", "Rhema Solutions builds custom web software, business automation and AI solutions for businesses in India and worldwide. Explore gym, church and VBS management software."),
+    "services": ("Custom Software Development and Automation Services | Rhema Solutions", "services", "Explore custom web application development, business workflow automation, SaaS engineering and AI integration services from Rhema Solutions."),
+    "products": ("Business Management Software: Gym ERP, Church and VBS | Rhema Solutions", "products", "Explore Rhema Gym ERP, CBMS church management, RHEMA VBS and Rhema Intelligence: software products built by Rhema Solutions."),
     "about": ("About | Rhema Solutions", "about", "Rhema Solutions builds practical software products and digital solutions for businesses and organisations around the world."),
     "contact": ("Contact Rhema Solutions | Software & Automation Projects", "contact", "Contact Rhema Solutions to request a product demo or discuss custom software, business automation and AI projects in India or worldwide."),
 }
