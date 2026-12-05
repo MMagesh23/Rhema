@@ -46,6 +46,22 @@ for name, (title, key, desc) in PAGES.items():
             {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "Rhema Gym ERP", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://gym.rhema.co.in/", "publisher": {"@type": "Organization", "name": "Rhema Solutions", "url": "https://www.rhema.co.in/"}}}
         ]
     }) if name == "products" else ""
+    faq_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in [
+                ("Is Rhema Intelligence available now?", "Rhema Intelligence is currently in development. Contact Rhema Solutions to request early access information."),
+                ("Who is Rhema VBS designed for?", "Rhema VBS is designed for teams running Vacation Bible School programmes that need student and family records, class placement, daily attendance and reports."),
+                ("Can Rhema VBS manage classes and attendance?", "Yes. The published product scope includes grade-based classes, capacity tracking, daily attendance windows and QR check-in for teachers."),
+                ("What does Rhema BMS help a church manage?", "Rhema BMS helps church offices manage family records, believer profiles, birthday and anniversary reminders, reports and analytics."),
+                ("Can Rhema BMS export reports?", "The published product scope includes filtered reports in Excel and PDF."),
+                ("What operations can Rhema Gym ERP manage?", "Rhema Gym ERP covers member records, membership plans, payments, invoices, refunds, equipment, staff, reminders and operational reporting."),
+                ("Can gym memberships be frozen or transferred?", "The published product scope includes membership plan changes, freezes and transfers. Contact Rhema Solutions for a demo of the workflow."),
+                ("How can I request a product demo?", "Use the Request a demo link on the relevant product section or contact Rhema Solutions through the Contact page.")
+            ]
+        ]
+    }) if name == "products" else ""
     canonical = "https://www.rhema.co.in/" if name == "index" else f"https://www.rhema.co.in/{name}.html"
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="description" content="{desc}">\n'
             f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n<link rel="canonical" href="{canonical}">\n'
@@ -53,7 +69,7 @@ for name, (title, key, desc) in PAGES.items():
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{title}">\n<meta name="twitter:description" content="{desc}">\n'
             f'<meta name="theme-color" content="#0f172a">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
             f'<link rel="icon" type="image/svg+xml" href="favicon.svg">\n{FONTS}\n<style>\n{css}\n</style>\n')
-    tail = f"\n{LUCIDE}\n<script>\n{js}\n</script>\n{ld}\n" + (f'<script type="application/ld+json">{product_ld}</script>\n' if product_ld else "")
+    tail = f"\n{LUCIDE}\n<script>\n{js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
     if name == "index":  # the artifact host wraps this file in its own document skeleton
         out = head + body + tail
     else:
