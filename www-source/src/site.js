@@ -3,7 +3,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  try { if (window.lucide) window.lucide.createIcons(); } catch (e) {}
 
   /* Mobile menu */
   var mb = $('.menu-btn'), nav = $('#nav');
@@ -16,18 +15,14 @@
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; } });
   }
 
-  /* Hero diagram: drop the moving pulses for reduced motion */
-  if (reduce) $$('animateMotion').forEach(function (el) { el.parentNode.removeChild(el); });
 
-  /* Process line fills when it scrolls into view */
-  var steps = $('.steps');
-  if (steps) {
-    if (reduce || !('IntersectionObserver' in window)) { steps.classList.add('in'); }
-    else {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { steps.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.3 });
-      io.observe(steps);
+  document.documentElement.classList.add("enhanced");
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mb.getAttribute("aria-expanded") === "true") {
+      mb.click();
+      mb.focus();
     }
-  }
+  });
 
   /* Time zones */
   var clocks = $$('[data-tz]');

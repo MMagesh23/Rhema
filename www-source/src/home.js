@@ -1,13 +1,4 @@
 (() => {
-  const menu = document.querySelector(".menu-btn");
-  document.documentElement.classList.add("enhanced");
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      menu.click();
-      menu.focus();
-    }
-  });
-
   function choices(selector, render) {
     const group = document.querySelector(selector);
     const buttons = [...group.querySelectorAll("button")];

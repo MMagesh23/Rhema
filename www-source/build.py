@@ -9,15 +9,14 @@ os.makedirs(f"{ROOT}/dist", exist_ok=True)
 
 PAGES = {
     "index": ("Custom Software, Automation and AI | Rhema Solutions", "home", "Rhema Solutions builds custom web software, business automation and AI solutions for businesses in India and worldwide. Explore gym, church and VBS management software."),
-    "services": ("Custom Software Development and Business Automation | Rhema Solutions", "services", "Rhema Solutions provides custom web application development, business process automation, SaaS product engineering and AI integration for organisations in India and worldwide."),
-    "products": ("Business Management Software for Gyms, Churches and VBS | Rhema Solutions", "products", "Explore Rhema Gym ERP for fitness centres, Rhema BMS church management, RHEMA VBS administration software and Rhema Intelligence, currently in development."),
+    "services": ("Custom Software Development and Business Automation | Rhema Solutions", "services", "Explore custom web application development, business workflow automation, SaaS engineering and AI integration services from Rhema Solutions."),
+    "products": ("Business Management Software for Gyms, Churches and VBS | Rhema Solutions", "products", "Explore Rhema Gym ERP, CBMS church management, RHEMA VBS and Rhema Intelligence: software products built by Rhema Solutions."),
     "about": ("About | Rhema Solutions", "about", "Rhema Solutions builds practical software products and digital solutions for businesses and organisations around the world."),
     "contact": ("Contact Rhema Solutions | Software & Automation Projects", "contact", "Contact Rhema Solutions to request a product demo or discuss custom software, business automation and AI projects in India or worldwide."),
 }
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap">')
-LUCIDE = '<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>'
 
 LD = json.dumps({
     "@context": "https://schema.org", "@type": "Organization", "name": "Rhema Solutions",
@@ -63,12 +62,12 @@ for name, (title, key, desc) in PAGES.items():
         ]
     }) if name == "products" else ""
     canonical = "https://www.rhema.co.in/" if name == "index" else f"https://www.rhema.co.in/{name}.html"
-    page_css = css
+    stylesheet = "home" if name == "index" else "pages"
+    page_css = css + open(f"{ROOT}/src/{stylesheet}.css").read()
     page_js = js
-    social_title = title
+    social_title = "Contact | Rhema Solutions" if name == "contact" else title
     if name == "index":
         social_title = C["name"]
-        page_css = open(f"{ROOT}/src/home.css").read()
         page_js += "\n" + open(f"{ROOT}/src/home.js").read()
         shutil.copyfile(f"{ROOT}/src/rhema-wave.webp", f"{ROOT}/dist/rhema-wave.webp")
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="description" content="{desc}">\n'
@@ -77,8 +76,7 @@ for name, (title, key, desc) in PAGES.items():
             f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{social_title}">\n<meta name="twitter:description" content="{desc}">\n'
             f'<meta name="theme-color" content="#0f172a">\n<meta property="og:title" content="{social_title}">\n<meta property="og:description" content="{desc}">\n'
             f'<link rel="icon" type="image/svg+xml" href="favicon.svg">\n{FONTS}\n<style>\n{page_css}\n</style>\n')
-    icons = LUCIDE if name != "index" else ""
-    tail = f"\n{icons}\n<script>\n{page_js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
+    tail = f"\n<script>\n{page_js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
     out = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                + head + "</head><body>\n" + body + tail + "</body></html>\n")
     open(f"{ROOT}/dist/{name}.html", "w").write(out)
