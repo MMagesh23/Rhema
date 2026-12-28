@@ -1,4 +1,4 @@
-import json, os, re, sys
+import json, os, re, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__) + "/src")
 from partials import COMPANY as C, header, footer, cta, clocks, INTEL_LOGO
 
@@ -63,17 +63,23 @@ for name, (title, key, desc) in PAGES.items():
         ]
     }) if name == "products" else ""
     canonical = "https://www.rhema.co.in/" if name == "index" else f"https://www.rhema.co.in/{name}.html"
+    page_css = css
+    page_js = js
+    social_title = title
+    if name == "index":
+        social_title = C["name"]
+        page_css = open(f"{ROOT}/src/home.css").read()
+        page_js += "\n" + open(f"{ROOT}/src/home.js").read()
+        shutil.copyfile(f"{ROOT}/src/rhema-wave.webp", f"{ROOT}/dist/rhema-wave.webp")
     head = (f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="description" content="{desc}">\n'
             f'<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n<link rel="canonical" href="{canonical}">\n'
             f'<meta property="og:url" content="{canonical}">\n<meta property="og:site_name" content="Rhema Solutions">\n<meta property="og:type" content="website">\n'
-            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{title}">\n<meta name="twitter:description" content="{desc}">\n'
-            f'<meta name="theme-color" content="#0f172a">\n<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
-            f'<link rel="icon" type="image/svg+xml" href="favicon.svg">\n{FONTS}\n<style>\n{css}\n</style>\n')
-    tail = f"\n{LUCIDE}\n<script>\n{js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
-    if name == "index":  # the artifact host wraps this file in its own document skeleton
-        out = head + body + tail
-    else:
-        out = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{social_title}">\n<meta name="twitter:description" content="{desc}">\n'
+            f'<meta name="theme-color" content="#0f172a">\n<meta property="og:title" content="{social_title}">\n<meta property="og:description" content="{desc}">\n'
+            f'<link rel="icon" type="image/svg+xml" href="favicon.svg">\n{FONTS}\n<style>\n{page_css}\n</style>\n')
+    icons = LUCIDE if name != "index" else ""
+    tail = f"\n{icons}\n<script>\n{page_js}\n</script>\n{ld}\n" + (f"<script type=\"application/ld+json\">{product_ld}</script>\n" if product_ld else "") + (f"<script type=\"application/ld+json\">{faq_ld}</script>\n" if faq_ld else "")
+    out = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                + head + "</head><body>\n" + body + tail + "</body></html>\n")
     open(f"{ROOT}/dist/{name}.html", "w").write(out)
     print(name, len(out))

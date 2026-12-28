@@ -25,11 +25,15 @@ def header(current):
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == current else ""
         links += f'<a href="{href}"{cur}>{label}</a>'
+    action, target = "Start a project", "contact.html"
+    if current == "home":
+        links = '<a aria-current="page" href="index.html">Home</a>' + links
+        action, target = "Book a Demo →", "#products"
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="hdr-in">
   <a class="brand" href="index.html" aria-label="Rhema Solutions, home">{LOGO}<span><b>Rhema</b> Solutions</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn sm" href="contact.html">Start a project</a></nav>
+  <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn sm" href="{target}">{action}</a></nav>
 </div></header>'''
 
 
