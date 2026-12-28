@@ -21,19 +21,16 @@ NAV = [("services", "services.html", "Services"), ("products", "products.html", 
 
 
 def header(current):
-    links = ""
+    links = '<a href="index.html"' + (' aria-current="page"' if current == "home" else "") + ">Home</a>"
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == current else ""
         links += f'<a href="{href}"{cur}>{label}</a>'
-    action, target = "Start a project", "contact.html"
-    if current == "home":
-        links = '<a aria-current="page" href="index.html">Home</a>' + links
-        action, target = "Book a Demo →", "#products"
+    target = "#products" if current == "home" else "index.html#products"
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="hdr-in">
   <a class="brand" href="index.html" aria-label="Rhema Solutions, home">{LOGO}<span><b>Rhema</b> Solutions</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn sm" href="{target}">{action}</a></nav>
+  <nav id="nav" class="nav" aria-label="Main">{links}<a class="btn sm" href="{target}">Book a Demo →</a></nav>
 </div></header>'''
 
 
@@ -67,7 +64,7 @@ def footer():
 
 def cta(title="Tell us what you want to build.", text="Share a short brief and we will reply by email with next steps."):
     c = COMPANY
-    return f'''<section class="sec" aria-labelledby="cta-h"><div class="wrap"><div class="cta">
+    return f'''<section class="sec closing" aria-labelledby="cta-h"><div class="wrap"><div class="cta">
   <div><h2 id="cta-h">{title}</h2><p>{text}</p></div>
   <div class="side">
     <div class="cta-row"><a class="btn light" href="contact.html">Start a project</a><a class="btn ghost" href="services.html">Our services</a></div>

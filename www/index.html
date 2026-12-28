@@ -148,6 +148,207 @@ em {
   font-style: normal;
   color: #215cf4;
 }
+.link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #235cf5;
+}
+details {
+  padding: 21px 0;
+  border-bottom: 1px solid #d3deef;
+}
+summary {
+  font-weight: 570;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+summary:after {
+  content: "+";
+  color: #215cf4;
+  font-size: 25px;
+  font-weight: 400;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  margin-bottom: 0;
+}
+:root {
+  --line-strong: #c9d3e4;
+  scroll-padding-top: 96px;
+}
+[hidden] {
+  display: none !important;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 4px;
+}
+a:hover:not(.btn, .brand),
+summary:hover,
+.steps button:hover {
+  text-decoration: underline;
+}
+.btn:hover,
+.tabs button:hover {
+  filter: brightness(0.92);
+}
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -100px;
+  background: white;
+  padding: 14px;
+  z-index: 20;
+}
+.skip:focus {
+  top: 10px;
+}
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fffffff5;
+  --line-strong: #c9d3e4;
+}
+.hdr-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-btn {
+  display: none;
+}
+.nav {
+  margin-left: auto;
+}
+.nav a {
+  padding-block: 12px;
+}
+.nav .btn {
+  margin-left: 4vw;
+}
+.brand {
+  white-space: nowrap;
+}
+.clock,
+.clocks-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+.clock small {
+  display: block;
+  color: #52627a;
+}
+.clocks-head {
+  font-size: 13px;
+}
+.ftr {
+  background: #091124;
+  color: white;
+  padding-block: 60px 30px;
+}
+.ftr-grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 36px;
+}
+.ftr ul {
+  list-style: none;
+  padding: 0;
+}
+.ftr p,
+.ftr ul,
+.ftr-base {
+  color: #b9c8df;
+  font-size: 14px;
+}
+.ftr li {
+  margin: 14px 0;
+}
+.ftr h4 {
+  margin: 0;
+}
+.ftr-base {
+  border-top: 1px solid #25304a;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 42px;
+  padding-top: 23px;
+}
+@media (max-width: 1050px) {
+  .hdr-in {
+    flex-wrap: wrap;
+  }
+  .enhanced .menu-btn {
+    display: block;
+    border: 1px solid #c9d3e4;
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .nav {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 2px;
+    align-items: stretch;
+    margin-top: 12px;
+  }
+  .nav .btn {
+    display: flex;
+    margin: 0;
+    justify-content: center;
+  }
+  .enhanced .menu-btn[aria-expanded="false"] + .nav:not(.open) {
+    display: none;
+  }
+  .ftr-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  section,
+  header,
+  footer {
+    padding: 56px 6%;
+  }
+  header {
+    padding-block: 18px;
+  }
+}
+@media (max-width: 600px) {
+  .ftr-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .brand svg {
+    width: 31px;
+  }
+}
+.nav [aria-current] {
+  color: #215cf4;
+}
 .hero {
   min-height: 630px;
   position: relative;
@@ -355,11 +556,6 @@ footer {
   max-width: 410px;
   margin: 10px 0 24px;
 }
-.link {
-  font-size: 14px;
-  font-weight: 600;
-  color: #235cf5;
-}
 .dark .link {
   color: #97bfff;
 }
@@ -457,27 +653,6 @@ footer {
   grid-template-columns: 36% 1fr;
   gap: 8%;
 }
-details {
-  padding: 21px 0;
-  border-bottom: 1px solid #d3deef;
-}
-summary {
-  font-weight: 570;
-  font-size: 18px;
-  letter-spacing: -0.03em;
-}
-summary:after {
-  content: "+";
-  color: #215cf4;
-  font-size: 25px;
-  font-weight: 400;
-}
-details[open] summary:after {
-  content: "−";
-}
-details p {
-  margin-bottom: 0;
-}
 .cta {
   text-align: center;
   background: radial-gradient(ellipse at 50% 145%, #235efa, transparent 67%), #0d1933;
@@ -486,14 +661,6 @@ details p {
   justify-content: center;
 }
 @media (max-width: 1050px) {
-  section,
-  header,
-  footer {
-    padding: 56px 6%;
-  }
-  header {
-    padding-block: 18px;
-  }
   .side {
     display: none;
   }
@@ -619,78 +786,6 @@ details p {
     gap: 9px;
   }
 }
-:root {
-  --line-strong: #c9d3e4;
-  scroll-padding-top: 96px;
-}
-[hidden] {
-  display: none !important;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button {
-  border: 0;
-  font: inherit;
-  color: inherit;
-  background: none;
-  cursor: pointer;
-}
-summary {
-  cursor: pointer;
-}
-:focus-visible {
-  outline: 3px solid #d97706;
-  outline-offset: 4px;
-}
-a:hover:not(.btn, .brand),
-summary:hover,
-.steps button:hover {
-  text-decoration: underline;
-}
-.btn:hover,
-.tabs button:hover {
-  filter: brightness(0.92);
-}
-.skip {
-  position: fixed;
-  left: 8px;
-  top: -100px;
-  background: white;
-  padding: 14px;
-  z-index: 20;
-}
-.skip:focus {
-  top: 10px;
-}
-.hdr {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #fffffff5;
-  --line-strong: #c9d3e4;
-}
-.hdr-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.menu-btn {
-  display: none;
-}
-.nav {
-  margin-left: auto;
-}
-.nav a {
-  padding-block: 12px;
-}
-.nav .btn {
-  margin-left: 4vw;
-}
-.brand {
-  white-space: nowrap;
-}
 .steps button {
   display: block;
   text-align: left;
@@ -736,84 +831,7 @@ h2 + .link {
 .chart text {
   fill: #53637b;
 }
-.clock,
-.clocks-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 12px;
-}
-.clock small {
-  display: block;
-  color: #52627a;
-}
-.clocks-head {
-  font-size: 13px;
-}
-.ftr {
-  background: #091124;
-  color: white;
-  padding-block: 60px 30px;
-}
-.ftr-grid {
-  display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
-  gap: 36px;
-}
-.ftr ul {
-  list-style: none;
-  padding: 0;
-}
-.ftr p,
-.ftr ul,
-.ftr-base {
-  color: #b9c8df;
-  font-size: 14px;
-}
-.ftr li {
-  margin: 14px 0;
-}
-.ftr h4 {
-  margin: 0;
-}
-.ftr-base {
-  border-top: 1px solid #25304a;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 42px;
-  padding-top: 23px;
-}
 @media (max-width: 1050px) {
-  .hdr-in {
-    flex-wrap: wrap;
-  }
-  .enhanced .menu-btn {
-    display: block;
-    border: 1px solid #c9d3e4;
-    border-radius: 9px;
-    padding: 9px 12px;
-  }
-  .nav {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    gap: 2px;
-    align-items: stretch;
-    margin-top: 12px;
-  }
-  .nav .btn {
-    display: flex;
-    margin: 0;
-    justify-content: center;
-  }
-  .enhanced .menu-btn[aria-expanded="false"] + .nav:not(.open) {
-    display: none;
-  }
-  .ftr-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .preview {
     max-width: 590px;
     margin-inline: auto;
@@ -830,17 +848,6 @@ h2 + .link {
   }
 }
 @media (max-width: 600px) {
-  .ftr-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .brand {
-    font-size: 18px;
-    gap: 7px;
-  }
-  .brand svg {
-    width: 31px;
-  }
   .tabs {
     gap: 5px;
   }
@@ -890,9 +897,6 @@ h2 + .link {
 .main .panel:has(.sample) {
   display: block;
 }
-.nav [aria-current] {
-  color: #215cf4;
-}
 
 </style>
 </head><body>
@@ -900,7 +904,7 @@ h2 + .link {
 <header class="hdr"><div class="hdr-in">
   <a class="brand" href="index.html" aria-label="Rhema Solutions, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="15" fill="#0F172A" stroke="var(--line-strong)" stroke-width="2"/><rect x="15" y="14" width="9" height="36" rx="2.2" fill="#fff"/><path d="M29 14h8a11 11 0 0 1 0 22h-8z" fill="#fff"/><path d="M31 41h12.5l9.5 9H40.5z" fill="#60A5FA"/></svg><span><b>Rhema</b> Solutions</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" class="nav" aria-label="Main"><a aria-current="page" href="index.html">Home</a><a href="services.html">Services</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn sm" href="#products">Book a Demo →</a></nav>
+  <nav id="nav" class="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a href="products.html">Products</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn sm" href="#products">Book a Demo →</a></nav>
 </div></header>
 <main id="main">
   <section class="hero row between">
@@ -1312,14 +1316,12 @@ h2 + .link {
   <div class="ftr-base"><span>&copy; 2026 Rhema Solutions. All rights reserved.</span><span>Technology that moves you forward.</span></div>
 </div></footer>
 
-
 <script>
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  try { if (window.lucide) window.lucide.createIcons(); } catch (e) {}
 
   /* Mobile menu */
   var mb = $('.menu-btn'), nav = $('#nav');
@@ -1332,18 +1334,14 @@ h2 + .link {
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = 'Menu'; } });
   }
 
-  /* Hero diagram: drop the moving pulses for reduced motion */
-  if (reduce) $$('animateMotion').forEach(function (el) { el.parentNode.removeChild(el); });
 
-  /* Process line fills when it scrolls into view */
-  var steps = $('.steps');
-  if (steps) {
-    if (reduce || !('IntersectionObserver' in window)) { steps.classList.add('in'); }
-    else {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { steps.classList.add('in'); io.disconnect(); } }); }, { threshold: 0.3 });
-      io.observe(steps);
+  document.documentElement.classList.add("enhanced");
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mb.getAttribute("aria-expanded") === "true") {
+      mb.click();
+      mb.focus();
     }
-  }
+  });
 
   /* Time zones */
   var clocks = $$('[data-tz]');
@@ -1413,15 +1411,6 @@ h2 + .link {
 })();
 
 (() => {
-  const menu = document.querySelector(".menu-btn");
-  document.documentElement.classList.add("enhanced");
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      menu.click();
-      menu.focus();
-    }
-  });
-
   function choices(selector, render) {
     const group = document.querySelector(selector);
     const buttons = [...group.querySelectorAll("button")];
